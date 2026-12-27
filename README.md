@@ -39,9 +39,8 @@ such as paths, addresses, durations and types of your own.
 
 All of it: `nuni doc Cli`.
 
-## Where it is made
+## Status
 
-This repository is written from [`packages/cli`](https://github.com/nuni-lang/nuni/tree/master/packages/cli) of nuni, where its issues and
-changes belong. nuni is an alpha version, so both may change.
+nuni is an alpha version, so both the language and this package may change.
 
 It is under the [MIT licence](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), as you like.
