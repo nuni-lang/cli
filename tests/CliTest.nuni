@@ -1,7 +1,7 @@
 module CliTest exposing (commands, helps, mistakes, reading, values)
 
 import Cli exposing (Argument, Command)
-import Duration exposing (Duration)
+import Duration
 import Expect exposing (Expectation)
 import Path exposing (Path)
 import Test exposing (Test, describe, test)
