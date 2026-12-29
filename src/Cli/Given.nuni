@@ -39,15 +39,14 @@ sortFrom known words sorting =
         "--" :: rest ->
             finish known { sorting | places = List.reverse rest ++ sorting.places }
 
+        ("--" ++ option) :: rest ->
+            long known option rest sorting
+
+        word :: rest if isShort known word ->
+            shorts known (String.dropLeft 1 word) rest sorting
+
         word :: rest ->
-            if String.startsWith "--" word then
-                long known (String.dropLeft 2 word) rest sorting
-
-            else if isShort known word then
-                shorts known (String.dropLeft 1 word) rest sorting
-
-            else
-                sortFrom known rest { sorting | places = word :: sorting.places }
+            sortFrom known rest { sorting | places = word :: sorting.places }
 
 
 {-| `-` alone mostly is standard input, and `-5` a number and `-5s` a duration, unless there is an option with that name.

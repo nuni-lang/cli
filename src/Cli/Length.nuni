@@ -12,11 +12,12 @@ fromString text =
         letters =
             String.filter (\letter -> letter /= ' ') text
     in
-    if String.startsWith "-" letters then
-        parts (String.dropLeft 1 letters) Duration.zero |> Maybe.map (Duration.times -1)
+    case letters of
+        "-" ++ positive ->
+            parts positive Duration.zero |> Maybe.map (Duration.times -1)
 
-    else
-        parts letters Duration.zero
+        _ ->
+            parts letters Duration.zero
 
 
 {-| At least one.
@@ -72,10 +73,7 @@ microsecondsOf unit =
         "ms" ->
             Just 1000
 
-        "µs" ->
-            Just 1
-
-        "us" ->
+        "µs" | "us" ->
             Just 1
 
         _ ->

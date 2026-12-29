@@ -26,10 +26,7 @@ new kind name needed =
 isOption : Spec -> Bool
 isOption spec =
     case spec.kind of
-        Flag ->
-            True
-
-        Option _ ->
+        Flag | Option _ ->
             True
 
         _ ->
